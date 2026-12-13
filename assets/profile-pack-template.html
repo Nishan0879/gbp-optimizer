@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Business Profile pack: {{business_name}}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:56px 28px}
+.mono{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace}
+.top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.14em;font-weight:700;border-bottom:2px solid #111;padding-bottom:12px}
+h1{font-size:56px;line-height:1;font-weight:900;letter-spacing:-.02em;margin-top:40px}
+.sub{color:#555;font-size:19px;margin-top:12px}
+.how{border:3px solid #111;border-radius:18px;padding:20px 26px;box-shadow:10px 10px 0 #111;margin-top:36px;font-size:17px}
+.how ol{margin:8px 0 0 20px}
+h2{font-size:15px;letter-spacing:.16em;font-weight:800;margin:52px 0 16px;text-transform:uppercase}
+.field{border:2px solid #111;border-radius:14px;margin:14px 0;overflow:hidden}
+.field.weak{border:2px dashed #999}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#111;color:#fff;padding:8px 14px;font-size:12px;letter-spacing:.1em;font-weight:700}
+.fh button{font:inherit;background:#fff;color:#111;border:0;border-radius:20px;padding:3px 12px;cursor:pointer}
+.count.over{background:#fff;color:#111;padding:1px 8px;border-radius:10px}
+.fb{padding:14px 16px;white-space:pre-wrap;font-size:16px}
+.why{padding:0 16px 12px;color:#555;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:#f3f3f1;border:1px solid #ccc;padding:9px 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+td{border:1px solid #ccc;padding:9px 10px;vertical-align:top}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:2px dashed #999;border-radius:14px;padding:16px}
+.box.strong{border:2px solid #111;background:#111;color:#fff}
+.box h3{font-size:13px;letter-spacing:.12em;margin-bottom:10px}
+.box li{margin:0 0 8px 18px}
+.note{color:#555;font-size:14px}
+footer{margin-top:56px;border-top:1px solid #ccc;padding-top:14px;font-size:13px;color:#666;display:flex;justify-content:space-between}
+@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:40px}}
+@media print{.fh button{display:none}}
+</style></head><body><div class="wrap">
+<div class="top mono"><span>GOOGLE BUSINESS PROFILE PACK</span><span>{{date}}</span></div>
+<h1>{{business_name}}</h1>
+<div class="sub">{{business_one_line}} · {{city}}</div>
+
+<div class="how">
+ <b>How to use this pack</b>
+ <ol>
+  <li>Open your profile: search your business name on Google while signed in, or go to business.google.com.</li>
+  <li>Go section by section below. Press <b>COPY</b>, paste into the same field in your profile, press Save.</li>
+  <li>Do the photo list and the first post this week. The other posts go out one per week.</li>
+ </ol>
+</div>
+
+<h2>1. Name and categories</h2>
+<!-- One .field per text field. data-limit sets the character limit; the count fills in by itself.
+<div class="field"><div class="fh mono"><span>BUSINESS NAME</span><span><span class="count"></span> <button>COPY</button></span></div>
+<div class="fb">Himal Bag House</div><div class="why">Exactly as on your sign. Nothing added.</div></div>
+Use class="field weak" for anything the owner must confirm. -->
+{{name_and_category_fields}}
+
+<h2>2. Description</h2>
+{{description_field}}
+<!-- e.g. <div class="field" data-limit="750">...<div class="fb">text</div>...</div> -->
+
+<h2>3. Contact and hours</h2>
+<table><tr><th>Field</th><th>Value</th><th>Note</th></tr>
+{{contact_rows}}
+</table>
+
+<h2>4. Services and products</h2>
+{{service_product_fields}}
+
+<h2>5. Attributes to switch on</h2>
+<table><tr><th>Attribute</th><th>Status</th></tr>
+{{attribute_rows}}
+<!-- status: "Switch on" or "Owner to confirm" -->
+</table>
+
+<h2>6. Photo shot list</h2>
+<table><tr><th>#</th><th>Shot</th><th>Tip</th></tr>
+{{photo_rows}}
+</table>
+
+<h2>7. First 4 posts</h2>
+{{post_fields}}
+<!-- each post: header "WEEK 1 · UPDATE · BUTTON: VISIT", data-limit="1500" -->
+
+<h2>8. Reviews</h2>
+{{review_fields}}
+
+<h2>Before and after</h2>
+<div class="grid">
+ <div class="box"><h3 class="mono">BEFORE</h3><ul>{{before_items}}</ul></div>
+ <div class="box strong"><h3 class="mono">AFTER THIS PACK</h3><ul>{{after_items}}</ul></div>
+</div>
+
+<h2>What you need to check</h2>
+<ul class="note" style="margin-left:18px">{{owner_to_confirm}}</ul>
+
+<footer class="mono"><span>Made with the free gbp-optimizer skill</span><span>{{skill_link}}</span></footer>
+</div>
+<script>
+document.querySelectorAll('.field').forEach(function(f){
+  var body=f.querySelector('.fb'), c=f.querySelector('.count'), b=f.querySelector('button');
+  if(!body) return;
+  var n=Array.from(body.innerText.trim()).length, lim=f.getAttribute('data-limit');
+  if(c){c.textContent=lim? n+' / '+lim : n+' chars'; if(lim && n>+lim) c.classList.add('over');}
+  if(b) b.addEventListener('click',function(){
+    var t=body.innerText.trim();
+    function done(){b.textContent='COPIED';setTimeout(function(){b.textContent='COPY'},1500)}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else{fallback()}
+    function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}
+  });
+});
+</script>
+</body></html>
